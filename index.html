@@ -82,7 +82,7 @@ footer{color:var(--soft);font-size:14px}
     <h1>Belius se krieket&shy;kalender</h1>
     <p>Paarl Gimnasium o.14A · Kwartaal 1 2027 (4 Januarie – 27 Februarie). Net sy oefeninge en wedstryde, dag vir dag.</p>
     <div class="key"><span><i style="background:var(--gold)"></i>Oefening</span><span><i style="background:#0c3a1d;border:1px solid #fff"></i>Wedstryd (tuis)</span><span><i style="background:#e8efe9"></i>Wedstryd (weg)</span></div>
-<p style="margin-top:20px"><a class="cal-btn" href="Belius_o14A_Krieket_2027.ics">Voeg by foon se kalender</a></p>
+<p style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px"><a class="cal-btn" id="ios" href="Belius_o14A_Krieket_2027.ics">iPhone-kalender</a><a class="cal-btn" id="goog" href="https://calendar.google.com/calendar/r/settings/addbyurl" target="_blank" rel="noopener">Google-kalender (Android)</a></p>
   </div>
   <div class="next" id="next"></div>
 </div></header>
@@ -115,6 +115,10 @@ footer{color:var(--soft);font-size:14px}
 
 <script>
 {
+const f='Belius_o14A_Krieket_2027.ics';
+if(location.protocol.startsWith('http')){const u=location.host+location.pathname.replace(/[^/]*$/,'')+f;
+ document.getElementById('ios').href='webcal://'+u;
+ document.getElementById('goog').href='https://calendar.google.com/calendar/render?cid='+encodeURIComponent('webcal://'+u);}
 const D=['So','Ma','Di','Wo','Do','Vr','Sa'],M=['Januarie','Februarie'];
 const E=[
 ['2027-01-04','p','15:00–17:00','Oefening','Indoor'],
