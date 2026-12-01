@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="af">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Belius o.14A Krieket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: warm, praktiese ouer-tot-seun gids; helder en sonder fieterjasies
+IDEA: die skool se eie krieketkalender-plakkaat, maar net Belius se dae
+PICTURE: die skedule self: groot hangende datums, oefen (goud) en wedstryd (groen) dadelik herkenbaar
+COLOUR and TYPE: Gim-groen #1d5a32 dominant, goud #f4b400 aksent, wit grond; Barlow Condensed soos die skool se drukwerk
+LAYOUT: groen kopband met "volgende", dan week-vir-week lys, dan twee maandroosters, dan wenke
+*/
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1a12);--ink:light-dark(#14201a,#eef3ee);--soft:light-dark(#5b6b61,#a9b8ae);--g:#1d5a32;--gd:light-dark(#1d5a32,#7fc596);--gold:#f4b400;--card:light-dark(#f4f7f3,#16261b);--line:light-dark(#dfe6df,#26382b);--goldbg:light-dark(#fff6da,#2c2610)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;line-height:1.05;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--g);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end}
+header h1{font-size:clamp(40px,7vw,64px);color:var(--gold);text-wrap:balance}
+header p{margin:10px 0 0;font-size:17px;max-width:46ch;color:#e3efe6}
+.next{background:rgba(0,0,0,.22);border-left:6px solid var(--gold);padding:18px 20px;border-radius:6px}
+.next small{display:block;color:#cfe3d5;font-size:14px}
+.next b{display:block;font-family:"Barlow Condensed";font-size:30px;line-height:1.1;margin:4px 0}
+.next span{color:#e3efe6}
+.key{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:15px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+.nav a{flex:none;color:var(--gd);text-decoration:none;font-weight:600;padding:10px 14px;border-radius:6px}
+.nav a:hover,.nav a:focus-visible{background:var(--card);outline:2px solid var(--gold)}
+h2{font-size:clamp(30px,4vw,40px);color:var(--gd);margin-bottom:6px}
+.lead{color:var(--soft);margin:0 0 22px}
+.week{margin:0 0 26px}
+.week h3{font-size:22px;color:var(--soft);font-weight:600;border-bottom:2px solid var(--gold);padding-bottom:4px;margin-bottom:8px}
+.day{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.day:last-child{border-bottom:0}
+.dt{font-family:"Barlow Condensed";font-weight:800;font-size:30px;line-height:1;color:var(--gd)}
+.dt small{display:block;font-size:15px;font-weight:600;color:var(--soft);text-transform:none}
+.ev{padding:10px 14px;border-radius:6px;margin-bottom:6px}
+.ev:last-child{margin-bottom:0}
+.ev.p{background:var(--goldbg);border-left:5px solid var(--gold)}
+.ev.m{background:var(--g);color:#fff;border-left:5px solid var(--gold)}
+.ev.m.away{background:var(--card);color:var(--ink);border-left-color:var(--g)}
+.ev.t{background:var(--card);border-left:5px dashed var(--soft)}
+.ev .what{font-weight:600;font-size:17px}
+.ev .tm{font-family:"Barlow Condensed";font-weight:800;font-size:20px;white-space:nowrap;margin-right:8px}
+.ev .where{font-size:15px;opacity:.9}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:20px;background:var(--gold);color:#14201a;margin-left:6px;vertical-align:2px}
+.ev.is-next{outline:3px solid var(--gold);outline-offset:2px}
+.months{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:28px}
+.cal h3{font-size:26px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.grid .h{font-size:13px;font-weight:600;color:var(--soft);text-align:center;padding:4px 0}
+.c{min-height:62px;background:var(--card);border-radius:4px;padding:4px 5px;font-size:12px;line-height:1.2}
+.c.x{background:none}
+.c .n{font-weight:600;font-size:13px;color:var(--soft)}
+.c .b{display:block;margin-top:3px;padding:2px 4px;border-radius:3px;font-size:12px;overflow-wrap:anywhere}
+.c .b.p{background:var(--gold);color:#14201a}
+.c .b.m{background:var(--g);color:#fff}
+.c .b.t{border:1px dashed var(--soft)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.tip{background:var(--card);border-radius:8px;padding:18px 20px}
+.tip h3{font-size:22px;color:var(--gd);margin-bottom:6px}
+.tip p,.tip ul{margin:0;font-size:16px}.tip ul{padding-left:20px}
+.cal-btn{display:inline-block;background:var(--gold);color:#14201a;font-weight:600;text-decoration:none;padding:12px 20px;border-radius:6px;min-height:44px}.cal-btn:hover,.cal-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media print{.cal-btn{display:none}}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:700px){header .wrap{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:64px minmax(0,1fr);gap:10px}.dt{font-size:26px}.c{min-height:48px;padding:3px}.c .b{font-size:11px;padding:1px 2px}}
+@media print{.nav{display:none}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}.week{break-inside:avoid}.ev,.c .b{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div>
+    <h1>Belius se krieket&shy;kalender</h1>
+    <p>Paarl Gimnasium o.14A · Kwartaal 1 2027 (4 Januarie – 27 Februarie). Net sy oefeninge en wedstryde, dag vir dag.</p>
+    <div class="key"><span><i style="background:var(--gold)"></i>Oefening</span><span><i style="background:#0c3a1d;border:1px solid #fff"></i>Wedstryd (tuis)</span><span><i style="background:#e8efe9"></i>Wedstryd (weg)</span></div>
+<p style="margin-top:20px"><a class="cal-btn" href="Belius_o14A_Krieket_2027.ics">Voeg by foon se kalender</a></p>
+  </div>
+  <div class="next" id="next"></div>
+</div></header>
+
+<nav class="nav"><div class="wrap"><a href="#lys">Week vir week</a><a href="#maande">Maandkalender</a><a href="#wenke">Goed om te weet</a></div></nav>
+
+<section class="band" id="lys"><div class="wrap">
+  <h2>Week vir week</h2>
+  <p class="lead">15 oefensessies en 12 wedstryde. Dae wat nie hier staan nie, het die o.14A geen oefening nie.</p>
+  <div id="weeks"></div>
+</div></section>
+
+<section class="band" id="maande" style="background:var(--card)"><div class="wrap">
+  <h2>Maandkalender</h2>
+  <p class="lead">Vir die yskas: goud is oefening, groen is wedstryd.</p>
+  <div class="months" id="months"></div>
+</div></section>
+
+<section class="band" id="wenke"><div class="wrap">
+  <h2>Goed om te weet</h2>
+  <div class="tips">
+    <div class="tip"><h3>Span</h3><p>Hierdie kalender wys net die <b>o.14A</b> se oefentye en wedstryde. Skuif Belius na 'n ander span, moet dit opgedateer word.</p></div>
+    <div class="tip"><h3>Veldwerk op die Skillsveld</h3><p>Oefen hy <b>14:30–16:00</b> in die nette, doen hy daarna <b>16:00–16:30</b> veldwerk, so hy is eers 16:30 klaar. Oefen hy <b>15:30–17:00</b>, begin hy met veldwerk van 15:30 tot 16:00.</p></div>
+    <div class="tip"><h3>Oefenplekke</h3><ul><li><b>Indoor</b>: binnenshuise nette</li><li><b>Net 1–2, 3–4, 5–7</b>: buitenette</li><li><b>Turf</b>: grasblad-nette</li></ul></div>
+    <div class="tip"><h3>Wedstrydvelde</h3><p>Tuis: Dammetjie, Gim Ovaal en Lemoenkloof. Weg: Bishops (Sahara), Welbedacht Ovaal en PRG Doornbosch. Die wedstrydkalender gee nie begintye nie, so kyk die afrigter se boodskappe vir wanneer hy daar moet wees.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">Opgestel uit Paarl Gimnasium se <i>Krieketkalender o.14</i> en <i>Krieket-oefentye week 1–8</i>, Kwartaal 1 2027. As die skool tye verander, geld die skool se nuutste lys.</div></footer>
+
+<script>
+{
+const D=['So','Ma','Di','Wo','Do','Vr','Sa'],M=['Januarie','Februarie'];
+const E=[
+['2027-01-04','p','15:00–17:00','Oefening','Indoor'],
+['2027-01-05','m','','teen Outeniqua','Toernooi · Dammetjie · Tydwedstryd',1],
+['2027-01-06','m','','teen Oakdale','Toernooi · Dammetjie · 50 beurte',1],
+['2027-01-07','m','','teen Whangarei (Nieu-Seeland)','Toernooi · Dammetjie · 50 beurte',1],
+['2027-01-08','m','','teen Leeuwenhof','Toernooi · Dammetjie · 50 beurte',1],
+['2027-01-16','m','','teen Bishops o.14A','Bishops Sahara · Tydwedstryd',0],
+['2027-01-19','p','15:30–17:00','Oefening','Indoor'],
+['2027-01-20','p','15:30–17:00','Oefening','Indoor'],
+['2027-01-21','p','15:30–17:00','Oefening','Net 5–7'],
+['2027-01-23','m','','teen Boland Landbou','Dammetjie · 50 beurte',1],
+['2027-01-25','p','15:30–17:00','Oefening','Indoor'],
+['2027-01-26','p','15:30–17:00','Oefening','Turf'],
+['2027-01-28','m','','teen Rondebosch','Gim Ovaal · 40 beurte (middag tot aand)',1],
+['2027-01-30','m','','teen Hugenote o.15B','Lemoenkloof · 50 beurte',0],
+['2027-02-02','p','15:30–17:00','Oefening','Indoor'],
+['2027-02-03','p','14:30–16:00','Oefening','Indoor'],
+['2027-02-04','p','15:30–17:00','Oefening','Net 1–2'],
+['2027-02-06','m','','teen Parel Vallei','Dammetjie · 50 beurte',1],
+['2027-02-11','p','15:30–17:00','Oefening','Indoor'],
+['2027-02-15','p','14:30–16:00','Oefening','Indoor'],
+['2027-02-17','p','14:30–16:00','Oefening','Net 1–2'],
+['2027-02-19','m','','teen Grey College','Welbedacht Ovaal · 50 beurte',0],
+['2027-02-20','m','','teen PRG o.14A','PRG Doornbosch · 50 beurte',0],
+['2027-02-22','p','15:30–17:00','Oefening','Indoor'],
+['2027-02-24','p','14:30–16:00','Oefening','Indoor'],
+['2027-02-25','p','14:30–16:00','Oefening','Net 5–7'],
+['2027-02-27','m','','teen HJS Paarl (Interskole)','Dammetjie · 50 beurte',1]
+].map((r,i)=>({i,d:r[0],k:r[1],tm:r[2],w:r[3],pl:r[4],home:r[5]}));
+const dt=s=>new Date(s+'T12:00:00');
+const fmt=s=>{const x=dt(s);return D[x.getDay()]+' '+x.getDate()+' '+M[x.getMonth()]};
+const today=new Date();today.setHours(0,0,0,0);
+const nx=E.find(e=>dt(e.d)>=today&&e.k!=='t')||null;
+const nEl=document.getElementById('next');
+if(nx){nEl.innerHTML='<small>Volgende op die program</small><b>'+fmt(nx.d)+'</b><span>'+(nx.k==='p'?'Oefening '+nx.tm+' · '+nx.pl:'Wedstryd '+nx.w+' · '+nx.pl)+'</span>'}
+else nEl.innerHTML='<small>Kwartaal 1 2027</small><b>Seisoen klaar</b><span>Al die wedstryde van die kwartaal is gespeel.</span>';
+const evH=e=>{const cls=e.k==='m'?'m'+(e.home?'':' away'):e.k;
+ const tag=e.k==='m'?'<span class="tag">'+(e.home?'Tuis':'Weg')+'</span>':e.k==='t'?'<span class="tag" style="background:var(--line);color:var(--ink)">Net as in die groep</span>':'';
+ return '<div class="ev '+cls+(nx&&e.i===nx.i?' is-next':'')+'">'+(e.tm?'<span class="tm">'+e.tm+'</span>':'')+'<span class="what">'+(e.k==='m'?'Wedstryd '+e.w:e.w)+'</span>'+tag+(e.pl?'<div class="where">'+e.pl+'</div>':'')+'</div>'};
+const weeks=[['Week 1','2027-01-04','2027-01-10'],['Week 2','2027-01-11','2027-01-17'],['Week 3','2027-01-18','2027-01-24'],['Week 4','2027-01-25','2027-01-31'],['Week 5','2027-02-01','2027-02-07'],['Week 6','2027-02-08','2027-02-14'],['Week 7','2027-02-15','2027-02-21'],['Week 8','2027-02-22','2027-02-28']];
+document.getElementById('weeks').innerHTML=weeks.map(([n,a,b])=>{
+ const ev=E.filter(e=>e.d>=a&&e.d<=b);const days=[...new Set(ev.map(e=>e.d))];
+ const r=dt(a),s=dt(b);s.setDate(s.getDate()-1);
+ return '<div class="week"><h3>'+n+' · '+r.getDate()+' '+M[r.getMonth()].slice(0,3)+' – '+s.getDate()+' '+M[s.getMonth()].slice(0,3)+'</h3>'+days.map(d=>{const x=dt(d);return '<div class="day"><div class="dt">'+x.getDate()+'<small>'+D[x.getDay()]+' '+M[x.getMonth()].slice(0,3)+'</small></div><div>'+ev.filter(e=>e.d===d).map(evH).join('')+'</div></div>'}).join('')+'</div>'}).join('');
+const short=e=>e.k==='p'?e.tm.slice(0,5)+' '+e.pl:e.k==='t'?'Proewe':e.w.replace('teen ','v ').replace(' (Nieu-Seeland)','').replace(' (Interskole)','');
+document.getElementById('months').innerHTML=[0,1].map(m=>{
+ const first=new Date(2027,m,1),len=new Date(2027,m+1,0).getDate(),off=(first.getDay()+6)%7;let c='';
+ for(let i=0;i<off;i++)c+='<div class="c x"></div>';
+ for(let d=1;d<=len;d++){const key='2027-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+  c+='<div class="c"><span class="n">'+d+'</span>'+E.filter(e=>e.d===key).map(e=>'<span class="b '+e.k+'">'+short(e)+'</span>').join('')+'</div>'}
+ return '<div class="cal"><h3>'+M[m]+' 2027</h3><div class="grid">'+['Ma','Di','Wo','Do','Vr','Sa','So'].map(h=>'<div class="h">'+h+'</div>').join('')+c+'</div></div>'}).join('');
+}
+</script>
+</body>
+</html>
